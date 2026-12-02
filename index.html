@@ -156,6 +156,27 @@
     font-variant-ligatures: none;
   }
 
+  /* Off-screen until focused: the fixed nav puts seven tab stops ahead
+     of the first piece of content. */
+  .skip {
+    /* fixed, not absolute: an absolute skip link scrolls away with the
+       document, so shift-tabbing back to it mid-page reaches something
+       off-screen. */
+    position: fixed;
+    left: 0.75rem;
+    top: -4rem;
+    z-index: 300;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    color: var(--text);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: top 0.2s var(--ease);
+  }
+  .skip:focus { top: 0.75rem; }
+
   /* ============================================================
      SCROLL PROGRESS
      ============================================================ */
@@ -498,6 +519,8 @@
 
   .sec-rail { position: sticky; top: 7rem; }
   .sec-label {
+    /* An h2, so the UA's bold and 1.5em must be overridden explicitly. */
+    font-weight: 400;
     font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 0.7rem;
     letter-spacing: 0.14em;
@@ -1130,6 +1153,8 @@
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to content</a>
+
 <div class="progress" id="progress"></div>
 
 <!-- ===================== NAV ===================== -->
@@ -1161,6 +1186,8 @@
 </nav>
 
 <!-- ===================== HERO ===================== -->
+<main id="main">
+
 <header class="hero" id="top">
  <div class="hero-grid">
   <div class="hero-main">
@@ -1255,11 +1282,11 @@
 </header>
 
 <!-- ===================== ABOUT ===================== -->
-<section id="about">
+<section id="about" aria-labelledby="h-about">
   <div class="container">
     <div class="sec-grid">
       <div class="sec-rail reveal">
-        <div class="sec-label"><span class="sec-num">01</span> About</div>
+        <h2 class="sec-label" id="h-about"><span class="sec-num" aria-hidden="true">01</span> About</h2>
         <div class="sec-rail-line"></div>
       </div>
 
@@ -1379,11 +1406,11 @@
 </section>
 
 <!-- ===================== EXPERIENCE ===================== -->
-<section id="experience">
+<section id="experience" aria-labelledby="h-experience">
   <div class="container">
     <div class="sec-grid">
       <div class="sec-rail reveal">
-        <div class="sec-label"><span class="sec-num">02</span> Experience</div>
+        <h2 class="sec-label" id="h-experience"><span class="sec-num" aria-hidden="true">02</span> Experience</h2>
         <div class="sec-rail-line"></div>
       </div>
 
@@ -1446,11 +1473,11 @@
 </section>
 
 <!-- ===================== PUBLICATION ===================== -->
-<section id="publication">
+<section id="publication" aria-labelledby="h-publication">
   <div class="container">
     <div class="sec-grid">
       <div class="sec-rail reveal">
-        <div class="sec-label"><span class="sec-num">03</span> Publication</div>
+        <h2 class="sec-label" id="h-publication"><span class="sec-num" aria-hidden="true">03</span> Publication</h2>
         <div class="sec-rail-line"></div>
       </div>
 
@@ -1498,11 +1525,11 @@
 </section>
 
 <!-- ===================== PROJECTS ===================== -->
-<section id="projects">
+<section id="projects" aria-labelledby="h-projects">
   <div class="container">
     <div class="sec-grid">
       <div class="sec-rail reveal">
-        <div class="sec-label"><span class="sec-num">04</span> Projects</div>
+        <h2 class="sec-label" id="h-projects"><span class="sec-num" aria-hidden="true">04</span> Projects</h2>
         <div class="sec-rail-line"></div>
       </div>
 
@@ -1641,11 +1668,11 @@
 </section>
 
 <!-- ===================== CONTACT ===================== -->
-<section id="contact">
+<section id="contact" aria-labelledby="h-contact">
   <div class="container">
     <div class="sec-grid">
       <div class="sec-rail reveal">
-        <div class="sec-label"><span class="sec-num">05</span> Contact</div>
+        <h2 class="sec-label" id="h-contact"><span class="sec-num" aria-hidden="true">05</span> Contact</h2>
         <div class="sec-rail-line"></div>
       </div>
 
@@ -1668,6 +1695,8 @@
     </div>
   </div>
 </section>
+
+</main>
 
 <!-- ===================== FOOTER ===================== -->
 <footer>
