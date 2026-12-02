@@ -833,6 +833,7 @@
     align-items: center;
     gap: 0.35rem;
     flex: none;
+    text-decoration: none;
     font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 0.7rem;
     letter-spacing: 0.06em;
@@ -981,13 +982,16 @@
     .hero { padding: 10rem 2rem 5rem; }
   }
 
-  @media (max-width: 600px) {
-    .container, .nav-inner, .hero, .footer-inner { padding-left: 1.25rem; padding-right: 1.25rem; }
+  /* The desktop row needs a 643px viewport to fit; the phone treatment used
+     to start at 600, so 601-642px pushed past the padding and the theme
+     toggle was clipped by body{overflow-x:hidden} with no way to recover it.
+     Nav collapses on its own breakpoint, above where it stops fitting. */
+  @media (max-width: 680px) {
     .nav-inner { height: 60px; gap: 0.6rem; }
     .brand-name { display: none; }
     .nav-right { gap: 0.7rem; flex: 1; min-width: 0; justify-content: flex-end; }
-    /* Five links do not fit at phone width: scroll them instead of wrapping,
-       with a fade on the right edge to show there is more. */
+    /* Five links do not always fit: scroll them instead of wrapping, with a
+       fade on the right edge to show there is more. */
     .nav-links {
       flex: 1;
       min-width: 0;
@@ -1006,6 +1010,10 @@
     .nav-links::-webkit-scrollbar { display: none; }
     .nav-links li { flex: none; }
     .nav-links a { font-size: 0.8rem; }
+  }
+
+  @media (max-width: 600px) {
+    .container, .nav-inner, .hero, .footer-inner { padding-left: 1.25rem; padding-right: 1.25rem; }
     .exp-head { flex-direction: column; gap: 0.3rem; }
     .pub { padding: 1.35rem; border-radius: 12px; }
     .hero { padding-top: 9rem; padding-bottom: 4rem; }
@@ -1111,12 +1119,11 @@
       color: #555;
       word-break: break-all;
     }
-    /* .project is a grid, so an unplaced ::after lands in the 48px number
-       column and shatters the URL one character wide. */
-    .project[href]::after {
-      grid-column: 1 / -1;
-      margin-top: 0.5rem;
-    }
+    /* A 91-character href cannot wrap inside an inline-flex item with
+       flex: none, so let the head stack and the CTAs run as plain text. */
+    .p-head { flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+    .p-ctas { display: block; }
+    .p-cta { display: inline; flex: initial; }
     .brand::after, a[href^="#"]::after { content: none !important; }
   }
 </style>
@@ -1508,10 +1515,12 @@
               <div class="p-head">
                 <h3 class="p-title">LitFinder</h3>
                 <span class="p-ctas">
-                  <a class="p-cta p-cta-primary p-cta-live" href="https://3-13-52-122.sslip.io" target="_blank" rel="noopener noreferrer">Live
+                  <a class="p-cta p-cta-primary p-cta-live" href="https://3-13-52-122.sslip.io" target="_blank" rel="noopener noreferrer"
+                     aria-label="LitFinder live demo">Live
                     <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg>
                   </a>
-                  <a class="p-cta p-cta-secondary" href="https://github.com/LynnUoE/LitFinder" target="_blank" rel="noopener noreferrer">GitHub
+                  <a class="p-cta p-cta-secondary" href="https://github.com/LynnUoE/LitFinder" target="_blank" rel="noopener noreferrer"
+                     aria-label="LitFinder source on GitHub">GitHub
                     <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg>
                   </a>
                 </span>
@@ -1532,14 +1541,15 @@
             </div>
           </div>
 
-          <a class="project reveal" style="--d:.06s" href="https://www.centrylab.com/" target="_blank" rel="noopener noreferrer">
+          <div class="project reveal" style="--d:.06s">
             <div class="p-num">02</div>
             <div>
               <div class="p-head">
                 <h3 class="p-title">CentryLab</h3>
-                <span class="p-cta p-cta-live">centrylab.com
+                <a class="p-cta p-cta-primary p-cta-live" href="https://www.centrylab.com/" target="_blank" rel="noopener noreferrer"
+                aria-label="Open centrylab.com">centrylab.com
                   <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg>
-                </span>
+                </a>
               </div>
               <p class="p-desc">
                 A deterministic simulation of a company's own pricing and subscription rules.
@@ -1555,16 +1565,17 @@
                 <li>Python</li><li>OpenAI API</li><li>Claude API</li><li>Pydantic</li><li>JSON Schema</li><li>Simulation</li>
               </ul>
             </div>
-          </a>
+          </div>
 
-          <a class="project reveal" style="--d:.12s" href="https://github.com/LynnUoE/orca_sim" target="_blank" rel="noopener noreferrer">
+          <div class="project reveal" style="--d:.12s">
             <div class="p-num">03</div>
             <div>
               <div class="p-head">
                 <h3 class="p-title">ORCA Hand &mdash; RL Pipeline &amp; Failure Diagnostics</h3>
-                <span class="p-cta">GitHub
+                <a class="p-cta p-cta-primary" href="https://github.com/LynnUoE/orca_sim" target="_blank" rel="noopener noreferrer"
+                aria-label="ORCA Hand source on GitHub">GitHub
                   <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg>
-                </span>
+                </a>
               </div>
               <p class="p-desc">
                 A ~3,000-line PPO and MuJoCo pipeline for cube reorientation on a 17-actuator
@@ -1579,16 +1590,17 @@
                 <li>Python</li><li>PyTorch</li><li>Stable-Baselines3</li><li>MuJoCo</li><li>PPO</li>
               </ul>
             </div>
-          </a>
+          </div>
 
-          <a class="project reveal" style="--d:.18s" href="https://github.com/LynnUoE/event-around-mobile-app" target="_blank" rel="noopener noreferrer">
+          <div class="project reveal" style="--d:.18s">
             <div class="p-num">04</div>
             <div>
               <div class="p-head">
                 <h3 class="p-title">Ticketmaster Event Search</h3>
-                <span class="p-cta">GitHub
+                <a class="p-cta p-cta-primary" href="https://github.com/LynnUoE/event-around-mobile-app" target="_blank" rel="noopener noreferrer"
+                aria-label="Ticketmaster Event Search source on GitHub">GitHub
                   <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg>
-                </span>
+                </a>
               </div>
               <p class="p-desc">
                 Full-stack event discovery app with real-time search and favorites.
@@ -1599,16 +1611,17 @@
                 <li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>GCP</li>
               </ul>
             </div>
-          </a>
+          </div>
 
-          <a class="project reveal" style="--d:.24s" href="https://github.com/LynnUoE/Optimizing-Supply-Chain-Decision-Through-Reinforcement-Learning" target="_blank" rel="noopener noreferrer">
+          <div class="project reveal" style="--d:.24s">
             <div class="p-num">05</div>
             <div>
               <div class="p-head">
                 <h3 class="p-title">Supply Chain Optimization with Deep RL</h3>
-                <span class="p-cta">GitHub
+                <a class="p-cta p-cta-primary" href="https://github.com/LynnUoE/Optimizing-Supply-Chain-Decision-Through-Reinforcement-Learning" target="_blank" rel="noopener noreferrer"
+                aria-label="Supply Chain Optimization source on GitHub">GitHub
                   <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg>
-                </span>
+                </a>
               </div>
               <p class="p-desc">
                 Hybrid framework combining Deep Reinforcement Learning with Multi-Stage
@@ -1619,7 +1632,7 @@
                 <li>Python</li><li>TensorFlow</li><li>PPO</li><li>A3C</li><li>GCP</li>
               </ul>
             </div>
-          </a>
+          </div>
 
         </div>
       </div>
