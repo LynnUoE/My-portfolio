@@ -1025,6 +1025,11 @@
     html { scroll-behavior: auto; }
     *, *::before, *::after {
       animation-duration: 0.001ms !important;
+      /* Zeroing the duration is not enough: a delay with a backwards fill
+         holds the element at opacity 0 for the length of the delay, so the
+         hero used to hard-pop in one element at a time across 520ms — the
+         exact thing this query is meant to prevent. */
+      animation-delay: 0s !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.001ms !important;
     }
@@ -1033,9 +1038,86 @@
        an explicit resting state when motion is off. */
     .sec-rail-line, .edu::before { transform: none; }
     .skills.in .skill { animation: none; }
-    /* These carry long delays, which the duration override does not zero. */
     .metric-fill { animation: none; transform: none; }
     .metric-to { animation: none; }
+  }
+
+  /* ============================================================
+     PRINT
+     Nothing here may depend on script or animation having run:
+     print fires no IntersectionObserver, so every .reveal would
+     otherwise paper over at opacity 0 and the page would come out
+     as the hero plus five blank sections.
+     ============================================================ */
+  @media print {
+    :root,
+    :root[data-theme="dark"],
+    :root[data-theme="light"] {
+      --bg: #fff; --bg-2: #fff; --surface: #fff;
+      --text: #000; --text-2: #2e2e2e; --text-3: #555;
+      --line: rgba(0, 0, 0, 0.28); --line-strong: rgba(0, 0, 0, 0.5);
+      --accent: #8a4524; --accent-soft: transparent;
+      --grain: 0; --glow-1: transparent; --glow-2: transparent;
+      --shadow: none;
+    }
+
+    body { background: #fff; }
+    body::before, body::after { display: none !important; }
+    nav, .progress, .scroll-cue { display: none !important; }
+
+    /* Restore everything the observer or an animation would have revealed. */
+    .reveal, .reveal.in { opacity: 1 !important; transform: none !important; }
+    .hero-main > *, .hero-panel, .metric-fill, .metric-to, .skills .skill {
+      animation: none !important;
+      opacity: 1 !important;
+    }
+    .sec-rail-line, .edu::before, .metric-fill { transform: none !important; }
+    .skill-groups .skill-group { opacity: 1 !important; }
+
+    .hero { padding: 0 0 1rem; }
+    .hero-grid { grid-template-columns: 1fr; gap: 1.4rem; align-items: start; }
+    .hero-panel { max-width: none; }
+    section { padding: 1.1rem 0; }
+    .sec-grid { gap: 1rem; }
+    .sec-rail { position: static; }
+    .pub, .skill, .pill, .status { background: transparent !important; }
+
+    /* Keep a record, a role or a project from splitting across a sheet. */
+    .project, .exp-item, .edu-item, .pub, .metric, .skill-group { break-inside: avoid; }
+    h1, h3, .sec-label, .panel-title, .block-title { break-after: avoid; }
+
+    /* The stretched hit area is an absolutely positioned ::after; let it
+       collapse to an inline box so it can carry its own URL instead of
+       floating over the card as a text block. */
+    .p-cta-primary::after {
+      position: static !important;
+      inset: auto !important;
+      border-radius: 0 !important;
+    }
+
+    /* On paper a link loses its destination. */
+    .hero-links a[href]::after,
+    .p-cta[href]::after,
+    .pub-link[href]::after,
+    .footer-links a[href]::after,
+    .mail-link[href]::after,
+    .project[href]::after {
+      content: " <" attr(href) ">";
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.68rem;
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
+      color: #555;
+      word-break: break-all;
+    }
+    /* .project is a grid, so an unplaced ::after lands in the 48px number
+       column and shatters the URL one character wide. */
+    .project[href]::after {
+      grid-column: 1 / -1;
+      margin-top: 0.5rem;
+    }
+    .brand::after, a[href^="#"]::after { content: none !important; }
   }
 </style>
 </head>
