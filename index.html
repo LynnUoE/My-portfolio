@@ -39,7 +39,7 @@
     --surface: #ffffff;
     --text: #1a1816;
     --text-2: #5a554f;
-    --text-3: #8d877f;
+    --text-3: #736d66;
     --line: rgba(26, 24, 22, 0.10);
     --line-strong: rgba(26, 24, 22, 0.22);
     --accent: #a3512b;
@@ -59,7 +59,7 @@
       --surface: #141210;
       --text: #f4f1ec;
       --text-2: #a7a099;
-      --text-3: #726b64;
+      --text-3: #8b847c;
       --line: rgba(244, 241, 236, 0.11);
       --line-strong: rgba(244, 241, 236, 0.26);
       --accent: #e0a458;
@@ -77,7 +77,7 @@
     --surface: #141210;
     --text: #f4f1ec;
     --text-2: #a7a099;
-    --text-3: #726b64;
+    --text-3: #8b847c;
     --line: rgba(244, 241, 236, 0.11);
     --line-strong: rgba(244, 241, 236, 0.26);
     --accent: #e0a458;
@@ -709,7 +709,8 @@
     margin-bottom: 1rem;
   }
   .pub-venue { color: var(--accent); }
-  .pub-sep { opacity: 0.45; }
+  /* A decorative slash, hidden from assistive tech; 0.45 put it at ~2.2:1. */
+  .pub-sep { opacity: 0.7; }
 
   .pub-title {
     font-family: 'Instrument Serif', Georgia, serif;
@@ -1368,9 +1369,9 @@
         <article class="pub reveal">
           <div class="pub-meta">
             <span class="pub-venue">ITM Web of Conferences</span>
-            <span class="pub-sep">/</span>
+            <span class="pub-sep" aria-hidden="true">/</span>
             <span>Vol. 73, 01002</span>
-            <span class="pub-sep">/</span>
+            <span class="pub-sep" aria-hidden="true">/</span>
             <span>2025</span>
           </div>
 
